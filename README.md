@@ -28,13 +28,13 @@ This is the simplest way to get the dashboard running in seconds. All you need i
 1.  **Pull the Image:**
     Pull the pre-built image from Docker Hub. Replace `your-dockerhub-username` with the actual username where the image is hosted.
     ```bash
-    docker pull your-dockerhub-username/camera-health-dashboard:latest
+    docker pull santit23/camera-health-dashboard:latest
     ```
 
 2.  **Run the Container:**
     Run the application. This command maps your local port 8080 to the container's port 80.
     ```bash
-    docker run -d -p 8080:80 --name camera-dashboard your-dockerhub-username/camera-health-dashboard:latest
+    docker run -d -p 8080:80 --name camera-health-dashboard santit23/camera-health-dashboard:latest
     ```
 
 3.  **Open the Dashboard:**
@@ -52,7 +52,7 @@ This script automates the entire local setup process.
 **Instructions:**
 1.  **Clone the Repository:**
     ```bash
-    git clone https://github.com/your-github-username/camera-health-dashboard.git
+    git clone https://github.com/santit23/camera-health-dashboard.git
     cd camera-health-dashboard
     ```
 
@@ -76,7 +76,7 @@ If you prefer to run the commands yourself.
 
 1.  **Clone and Enter Directory:**
     ```bash
-    git clone https://github.com/your-github-username/camera-health-dashboard.git
+    git clone https://github.com/santit23/camera-health-dashboard.git
     cd camera-health-dashboard
     ```
 
