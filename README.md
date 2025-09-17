@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+# Camera Health Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![Dashboard Screenshot](image.png)
 
-## Available Scripts
+A modern, responsive web dashboard for monitoring the health and status of a network of cameras. This project provides an at-a-glance overview of your entire camera system, with features for data visualization, detailed drill-downs, and real-time alerting. The entire application is containerized with Docker for easy, consistent deployment.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+-   **At-a-Glance Overview**: A clean grid layout with color-coded "Camera Cards" to immediately identify the status (Healthy, Warning, Critical) of each camera.
+-   **Aggregate Statistics**: A summary panel displays the total number of cameras and a count of cameras in each health state.
+-   **Data Visualization**: A live-updating donut chart from [Recharts](https://recharts.org/) provides a visual breakdown of the overall system health.
+-   **Detailed Drill-Down View**: Click on any camera card to open a modal with detailed metrics, including connectivity, recording status, image quality, storage usage, and more.
+-   **Real-Time Critical Alerts**: The dashboard uses toast notifications to proactively alert users about cameras in a critical state as soon as the application loads.
+-   **Dockerized & Secure**: The application is containerized using a hardened, multi-stage Dockerfile for a small, secure, and production-ready Nginx image.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Getting Started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+There are three ways to run this application. The easiest method is using the pre-built Docker image from Docker Hub.
 
-### `npm run build`
+### Option 1: Run with Docker Hub (Recommended)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This is the simplest way to get the dashboard running in seconds. All you need is Docker installed.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1.  **Pull the Image:**
+    Pull the pre-built image from Docker Hub. Replace `your-dockerhub-username` with the actual username where the image is hosted.
+    ```bash
+    docker pull your-dockerhub-username/camera-health-dashboard:latest
+    ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2.  **Run the Container:**
+    Run the application. This command maps your local port 8080 to the container's port 80.
+    ```bash
+    docker run -d -p 8080:80 --name camera-dashboard your-dockerhub-username/camera-health-dashboard:latest
+    ```
 
-### `npm run eject`
+3.  **Open the Dashboard:**
+    Open your web browser and navigate to **[http://localhost:8080](http://localhost:8080)**.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Option 2: Run with the Bash Script (Local Development)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This script automates the entire local setup process.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Prerequisites:**
+-   [Node.js](https://nodejs.org/) (v16 or later)
+-   [npm](https://www.npmjs.com/)
+-   Git
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Instructions:**
+1.  **Clone the Repository:**
+    ```bash
+    git clone https://github.com/your-github-username/camera-health-dashboard.git
+    cd camera-health-dashboard
+    ```
 
-## Learn More
+2.  **Make the Script Executable:**
+    ```bash
+    chmod +x start.sh
+    ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3.  **Run the Script:**
+    This script will install all dependencies and start the development server.
+    ```bash
+    ./start.sh
+    ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4.  **Open the Dashboard:**
+    The script will automatically open the application in your browser at **[http://localhost:3000](http://localhost:3000)**.
 
-### Code Splitting
+### Option 3: Manual Local Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+If you prefer to run the commands yourself.
 
-### Analyzing the Bundle Size
+1.  **Clone and Enter Directory:**
+    ```bash
+    git clone https://github.com/your-github-username/camera-health-dashboard.git
+    cd camera-health-dashboard
+    ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+2.  **Install Dependencies:**
+    ```bash
+    npm install
+    ```
 
-### Making a Progressive Web App
+3.  **Start the Development Server:**
+    ```bash
+    npm start
+    ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4.  **Open the Dashboard:**
+    Navigate to **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

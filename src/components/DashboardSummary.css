@@ -1,0 +1,49 @@
+.summary-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 30px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-value {
+  font-size: 2.5em;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 1em;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* Specific colors for stat numbers */
+.total-cameras .stat-value { color: #2c3e50; }
+.healthy-cameras .stat-value { color: #4caf50; }
+.warning-cameras .stat-value { color: #ff9800; }
+.critical-cameras .stat-value { color: #f44336; }
+
+.summary-chart {
+  width: 250px; /* Fixed width for the chart area */
+  height: 120px; /* Fixed height */
+}

@@ -1,0 +1,92 @@
+.camera-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  border-left: 5px solid #ccc; /* Default border */
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+
+.status-healthy {
+  border-left-color: #4caf50; 
+}
+.status-warning {
+  border-left-color: #ff9800; 
+}
+.status-critical {
+  border-left-color: #f44336; 
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.camera-name {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.camera-status {
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.8em;
+  background-color: #757575; 
+}
+
+.status-healthy .camera-status {
+  background-color: #4caf50;
+}
+.status-warning .camera-status {
+  background-color: #ff9800;
+}
+.status-critical .camera-status {
+  background-color: #f44336;
+}
+
+.camera-location {
+  margin: 0 0 16px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8em;
+  color: #555;
+}
+
+.metric-item svg {
+  margin-bottom: 4px;
+}
+
+.camera-ip {
+  margin-top: auto; 
+  font-size: 0.8em;
+  color: #888;
+  text-align: right;
+}
